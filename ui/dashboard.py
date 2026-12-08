@@ -891,10 +891,10 @@ class TopBar(Strip):
         avatar.setStyleSheet("background:#24232B;border:1px solid %s;border-radius:19px;" % MUTED)
         al = QVBoxLayout(avatar)
         al.setContentsMargins(0, 0, 0, 0)
-        al.addWidget(Icon("user", MUTED, 24, 1.8), 0, Qt.AlignCenter)
-        lay.addWidget(avatar)
-        self.compact_widgets.append(avatar)
-        lay.addSpacing(8)
+        # al.addWidget(Icon("user", MUTED, 24, 1.8), 0, Qt.AlignCenter)
+        # lay.addWidget(avatar)
+        # self.compact_widgets.append(avatar)
+        # lay.addSpacing(8)
         chevron = Icon("chevdown", MUTED, 20, 1.8)
         lay.addWidget(chevron)
         self.compact_widgets.append(chevron)
@@ -968,7 +968,7 @@ class MainWindow(QWidget):
         brand_text = QVBoxLayout()
         brand_text.setSpacing(0)
         brand_text.addWidget(label("ZeNo", 23, WHITE, 700))
-        brand_text.addWidget(label("PC UTILITY", 11, MUTED, 600))
+        brand_text.addWidget(label("PC UTILITY TOOL", 11, MUTED, 600))
         brand.addLayout(brand_text)
         brand.addStretch()
         side.addLayout(brand)
@@ -997,6 +997,27 @@ class MainWindow(QWidget):
         dashboard_scroll.setWidgetResizable(True)
         dashboard_scroll.setFrameShape(QFrame.NoFrame)
         self.dashboard_page = DashboardPage(self)
+        dashboard_background = (
+            "qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 %s,stop:1 %s)"
+            % (PURPLE_D, BG2)
+        )
+        dashboard_scroll.setStyleSheet(
+            "QScrollArea{border:none;background:%s;}"
+            "QScrollBar:vertical{background:transparent;width:8px;margin:4px 2px 4px 0px;}"
+            "QScrollBar::handle:vertical{background:#5A4A67;min-height:28px;border-radius:4px;}"
+            "QScrollBar::handle:vertical:hover{background:#806897;}"
+            "QScrollBar::handle:vertical:pressed{background:%s;}"
+            "QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0px;}"
+            "QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical{background:transparent;}"
+            "QScrollBar:horizontal{background:transparent;height:8px;margin:0px 4px 0px 2px;}"
+            "QScrollBar::handle:horizontal{background:#5A4A67;min-width:28px;border-radius:4px;}"
+            "QScrollBar::handle:horizontal:hover{background:#806897;}"
+            "QScrollBar::add-line:horizontal,QScrollBar::sub-line:horizontal{width:0px;}"
+            "QScrollBar::add-page:horizontal,QScrollBar::sub-page:horizontal{background:transparent;}"
+            % (dashboard_background, PURPLE)
+        )
+        dashboard_scroll.viewport().setStyleSheet("background:%s;" % dashboard_background)
+        self.dashboard_page.setStyleSheet("background:%s;" % dashboard_background)
         dashboard_scroll.setWidget(self.dashboard_page)
         self.dashboard_scroll = dashboard_scroll
         self.stack.addWidget(dashboard_scroll)
